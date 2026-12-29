@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdul Hanan | Android Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        :root {
+            --primary-color: #C0C0C0;
+            --secondary-color: #242424;
+            --secondary-hover-color: #748873;
+            --background-color: #ecf0f1;
+            --card-background: #ffffff;
+            --text-color: #34495e;
+            --light-text-color: #242424;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--light-text-color);
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero h1 {
+            color: var(--light-text-color);
+            margin: 10px 0 0;
+            font-size: 2.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px 25px;
+        }
+
+        .social-links a {
+            color: var(--light-text-color);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-links a:hover {
+            opacity: 0.75;
+        }
+
+        .social-links svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 20px;
+        }
+
+        #about, #projects {
+            background-color: var(--card-background);
+        }
+
+        #skills {
+            background-color: var(--background-color);
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .skill-badge {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-badge img,
+        .skill-badge svg {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: var(--card-background);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-icon {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin: 0 auto 15px;
+            display: block;
+        }
+
+        .project-title {
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #34495e;
+        }
+
+        .project-links {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .download-button {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: block;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .download-button:hover {
+            background-color: var(--secondary-hover-color);
+            transform: scale(1.03);
+        }
+
+        .tech-icons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-icons img {
+            height: 30px;
+            width: 30px;
+            object-fit: contain;
+            opacity: 0.85;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: var(--light-text-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .hero-content {
+                flex-direction: row;
+                text-align: left;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <img src="profile-pic.png" alt="Abdul Hanan" class="profile-pic">
+            <div>
+                <h1>Abdul Hanan</h1>
+                <p>Mobile App Developer | Android (Java/Kotlin)</p>
+                <div class="social-links">
+                    <a href="https://github.com/AbdulHanan379" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.17c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/>
+                        </svg>
+                        GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/abdulhanan379/" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.76C8 9.76 8.53 9.25 8.53 8.61C8.52 7.96 8 7.46 7.25 7.46C6.49 7.46 6 7.96 6 8.61C6 9.25 6.48 9.76 7.22 9.76H7.23ZM18 17.34V13.56C18 11.53 16.92 10.59 15.48 10.59C14.32 10.59 13.8 11.23 13.51 11.68V10.67H11.29C11.32 11.27 11.29 17.34 11.29 17.34H13.51V13.62C13.51 13.42 13.53 13.22 13.59 13.08C13.75 12.68 14.11 12.27 14.72 12.27C15.51 12.27 15.83 12.87 15.83 13.75V17.34H18Z"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <a href="mailto:hananch944@gmail.com">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M4 6A2 2 0 0 0 2 8V16A2 2 0 0 0 4 18H20A2 2 0 0 0 22 16V8A2 2 0 0 0 20 6H4ZM20 8L12 13L4 8H20ZM4 16V10.2L11.4 14.83C11.77 15.06 12.23 15.06 12.6 14.83L20 10.2V16H4Z"/>
+                        </svg>
+                        Email
+                    </a>
+                    <a href="tel:+923200034379">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M6.62 10.79A15.05 15.05 0 0 0 13.21 17.38L15.41 15.18C15.68 14.91 16.08 14.82 16.43 14.94C17.55 15.31 18.76 15.51 20 15.51A1 1 0 0 1 21 16.51V20A1 1 0 0 1 20 21A17 17 0 0 1 3 4A1 1 0 0 1 4 3H7.5A1 1 0 0 1 8.5 4C8.5 5.24 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z"/>
+                        </svg>
+                        Phone
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="about">
+            <div class="container">
+                <h2>About Me</h2>
+                <p class="about-content">
+                    I am a dedicated mobile app developer focused on the Android ecosystem. My goal is to leverage technology to solve real-world problems by creating intuitive and high-performance applications. I am committed to writing clean, maintainable code and I am always eager to learn and adapt to new technologies in the ever-evolving world of software development.
+                </p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <h2>My Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-badge"><img src="java.png" alt="Java">Java</div>
+                    <div class="skill-badge"><img src="android.png" alt="Android">Android SDK</div>
+                    <div class="skill-badge"><img src="room.png" alt="Room DB">Databases</div>
+                    <div class="skill-badge"><img src="retrofit.png" alt="Retrofit">Retrofit</div>
+                    <div class="skill-badge"><img src="android-studio.png" alt="Android Studio">Android Studio</div>
+                    <div class="skill-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.17c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/>
+                        </svg>
+                        Git &amp; GitHub
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <h2>Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div>
+                            <img src="app-icon1.png" alt="Lab Equipment Management Icon" class="project-icon" onerror="this.src='android.png'">
+                            <h3 class="project-title">Lab Management</h3>
+                            <div class="tech-icons">
+                                <img src="java.png" alt="Java" title="Java" />
+                                <img src="room.png" alt="Room DB" title="Room Database" />
+                                <img src="android.png" alt="Android" title="Android" />
+                                <img src="android-studio.png" alt="Android Studio" title="Android Studio" />
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/AbdulHanan379/Lab-Management-system/releases/download/v1.0/Lab.Management.System.apk" class="download-button" download>Download APK</a>
+                            <a href="https://github.com/AbdulHanan379/Lab-Management-system/archive/refs/heads/main.zip" class="download-button" download>Download Source (ZIP)</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div>
+                            <img src="app-icon2.png" alt="To Do List Icon" class="project-icon" onerror="this.src='android.png'">
+                            <h3 class="project-title">To Do List App</h3>
+                            <div class="tech-icons">
+                                <img src="java.png" alt="Java" title="Java" />
+                                <img src="room.png" alt="Room DB" title="Room Database" />
+                                <img src="android.png" alt="Android" title="Android" />
+                                <img src="android-studio.png" alt="Android Studio" title="Android Studio" />
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/AbdulHanan379/Tasks-to-do-app/releases/download/v1.0/To.do.list.apk" class="download-button" download>Download APK</a>
+                            <a href="https://github.com/AbdulHanan379/Tasks-to-do-app/archive/refs/heads/main.zip" class="download-button" download>Download Source (ZIP)</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div>
+                            <img src="app-icon3.png" alt="Rating App Icon" class="project-icon" onerror="this.src='retrofit.png'">
+                            <h3 class="project-title">Rating App</h3>
+                            <div class="tech-icons">
+                                <img src="java.png" alt="Java" title="Java" />
+                                <img src="retrofit.png" alt="Retrofit" title="Retrofit" />
+                                <img src="android.png" alt="Android" title="Android" />
+                                <img src="android-studio.png" alt="Android Studio" title="Android Studio" />
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/FarhanRiaz5142/Rating-App/releases/download/v1.0/Rating.App.apk" class="download-button" download>Download APK</a>
+                            <a href="https://github.com/FarhanRiaz5142/Rating-App/archive/refs/heads/main.zip" class="download-button" download>Download Source (ZIP)</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div>
+                            <img src="app-icon4.png" alt="Flash Pro Icon" class="project-icon" onerror="this.src='android.png'">
+                            <h3 class="project-title">Flash Pro</h3>
+                            <div class="tech-icons">
+                                <img src="java.png" alt="Java" title="Java" />
+                                <img src="android.png" alt="Android" title="Android" />
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/AbdulHanan379/Flash-Pro/releases/download/v1.0/Flash.Pro.apk" class="download-button" download>Download APK</a>
+                            <a href="https://github.com/AbdulHanan379/Flash-Pro/archive/refs/tags/v1.0.zip" class="download-button" download>Download Source (ZIP)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Abdul Hanan. All rights reserved.</p>
+            <p>
+                <a href="mailto:hananch944@gmail.com">Email</a> |
+                <a href="https://github.com/AbdulHanan379" target="_blank" rel="noopener noreferrer">GitHub</a> |
+                <a href="https://www.linkedin.com/in/abdulhanan379/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
