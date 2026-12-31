@@ -119,6 +119,16 @@
             opacity: 0.75;
         }
 
+        .social-links a:focus-visible {
+            outline: 3px solid var(--secondary-color);
+            outline-offset: 4px;
+            border-radius: 6px;
+        }
+
+        .social-links a:active {
+            opacity: 0.6;
+        }
+
         .social-links svg {
             width: 20px;
             height: 20px;
@@ -199,6 +209,14 @@
             box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
         }
 
+        .project-card:focus-within {
+            box-shadow: 0 0 0 3px var(--secondary-color), 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card:active {
+            transform: translateY(-3px);
+        }
+
         .project-icon {
             width: 80px;
             height: 80px;
@@ -237,6 +255,16 @@
             transform: scale(1.03);
         }
 
+        .download-button:focus-visible {
+            outline: 3px solid var(--secondary-hover-color);
+            outline-offset: 3px;
+        }
+
+        .download-button:active {
+            background-color: var(--secondary-hover-color);
+            transform: scale(0.98);
+        }
+
         .tech-icons {
             margin-top: 20px;
             display: flex;
@@ -269,6 +297,16 @@
 
         .footer a:hover {
             text-decoration: underline;
+        }
+
+        .footer a:focus-visible {
+            outline: 3px solid var(--secondary-color);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .footer a:active {
+            opacity: 0.7;
         }
 
         /* Responsive Design */
